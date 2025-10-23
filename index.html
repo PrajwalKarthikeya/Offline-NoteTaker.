@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synapse | Offline AI Notetaker</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="manifest" href="/manifest.webmanifest">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <header class="app-header">
+      <h1 class="logo-text">SYNAPSE</h1>
+      <h1 class="logo-text">SYNAPSE</h1>
+<div class="header-controls">
+  <button id="settingsBtn" class="btn btn-icon" title="Set Passphrase">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+      <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+    </svg>
+  </button>
+  <button id="newEntryBtn" class="btn btn-primary">+ New Entry</button>
+</div>
+      <button id="newEntryBtn" class="btn btn-primary">+ New Entry</button>
+    </header>
+
+    <main class="app-main">
+      <aside id="timeline" class="app-timeline">
+        <div class="timeline-entry">
+          <h3>Lecture on Quantum Physics</h3>
+          <p>October 28, 2025</p>
+        </div>
+        <div class="timeline-entry active">
+          <h3>Team Sync - Q4 Planning</h3>
+          <p>October 27, 2025</p>
+        </div>
+        <div class="timeline-entry">
+          <h3>Project Brainstorm</h3>
+          <p>October 25, 2025</p>
+        </div>
+      </aside>
+
+      <section id="viewer" class="app-viewer">
+        <div class="viewer-controls">
+  <button id="recordBtn" class="btn btn-secondary">Start Recording</button>
+  <div id="recordingIndicator" class="recording-indicator hidden"></div>
+  <span id="recordingTimer">00:00</span>
+  <span class="separator-text">or</span>
+  <label for="upload" class="btn btn-secondary">Upload Audio File</label>
+  <input type="file" id="upload" accept="audio/*" hidden>
+</div>
+        
+        <textarea id="transcript" placeholder="Your transcript or pasted notes will appear here..."></textarea>
+        
+        <button id="processBtn" class="btn btn-primary">Process & Generate Insights</button>
+        
+        <div id="results" class="viewer-results">
+    <div class="results-header">
+    <h3>Generated Insights</h3>
+    <div class="header-controls">
+        <button id="exportCsvBtn" class="btn btn-secondary hidden">Export CSV</button>
+        <button id="exportPdfBtn" class="btn btn-primary hidden">Save as PDF</button>
+    </div>
+</div>
+    <div id="resultsContent">
+        </div>
+</div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
+
+  <script type="module" src="app.js"></script>
+  <div id="passphraseModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <h2>Set Session Passphrase</h2>
+    <p>This passphrase encrypts your notes. It is not stored and must be entered each session.</p>
+    <form id="passphraseForm">
+      <input type="password" id="passphraseInput" placeholder="Enter your secret passphrase" required>
+      <button type="submit" class="btn btn-primary">Set and Lock</button>
+    </form>
+    </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
